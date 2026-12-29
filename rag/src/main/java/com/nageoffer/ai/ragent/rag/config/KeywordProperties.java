@@ -33,7 +33,7 @@ public class KeywordProperties {
 
     /**
      * 关键词检索后端类型
-     * 可选 none（关闭）/ es；none 时不注册任何关键词读写实现
+     * 可选 none（关闭）/ es / lucene；none 时不注册任何关键词读写实现
      */
     private String type = "none";
 
@@ -41,6 +41,11 @@ public class KeywordProperties {
      * Elasticsearch 配置
      */
     private Es es = new Es();
+
+    /**
+     * 本地嵌入式 Lucene 配置（rag.keyword.type=lucene 时生效）
+     */
+    private Lucene lucene = new Lucene();
 
     /**
      * 全部知识库共用的物理索引名称
@@ -73,5 +78,29 @@ public class KeywordProperties {
          * 查询分词器
          */
         private String searchAnalyzer = "ik_smart";
+    }
+
+    @Data
+    public static class Lucene {
+
+        /**
+         * 本地 Lucene 索引存放目录（与 ES 共享物理索引同构：单目录承载所有知识库，按 collection_name 过滤）
+         */
+        private String indexPath = "./data/lucene-keyword-index";
+
+        /**
+         * 章节标题路径字段（title）的打分权重倍率，正文 content 固定为 1.0
+         */
+        private float titleBoost = 2.5f;
+
+        /**
+         * BM25 词频饱和参数
+         */
+        private float k1 = 1.2f;
+
+        /**
+         * BM25 文档长度归一化参数
+         */
+        private float b = 0.75f;
     }
 }
