@@ -138,7 +138,18 @@ public class LuceneKeywordStore implements KeywordIndexService, KeywordRetriever
 
     @Override
     public void deleteDocumentIndex(String collectionName, String docId) {
-        deleteByTerm(new Term(FIELD_DOC, docId), "按文档删除");
+        BooleanQuery.Builder builder = new BooleanQuery.Builder()
+                .add(new TermQuery(new Term(FIELD_DOC, docId)), BooleanClause.Occur.FILTER);
+        if (collectionName != null && !collectionName.isBlank()) {
+            builder.add(new TermQuery(new Term(FIELD_COLLECTION, collectionName)), BooleanClause.Occur.FILTER);
+        }
+        try {
+            writer.deleteDocuments(builder.build());
+            writer.commit();
+            log.info("Lucene 关键词索引按文档删除成功, collection={}, docId={}", collectionName, docId);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Lucene 关键词索引按文档删除失败, docId=" + docId, e);
+        }
     }
 
     @Override

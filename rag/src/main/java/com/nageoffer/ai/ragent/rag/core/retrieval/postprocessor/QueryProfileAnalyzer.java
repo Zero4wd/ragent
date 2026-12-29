@@ -127,8 +127,8 @@ public final class QueryProfileAnalyzer {
             alpha -= config.getSemanticQueryDiscount();
         }
 
-        double min = Math.min(config.getMinKeywordShare(), config.getMaxKeywordShare());
-        double max = Math.max(config.getMinKeywordShare(), config.getMaxKeywordShare());
+        double min = Math.max(0.0, Math.min(1.0, Math.min(config.getMinKeywordShare(), config.getMaxKeywordShare())));
+        double max = Math.max(0.0, Math.min(1.0, Math.max(config.getMinKeywordShare(), config.getMaxKeywordShare())));
         alpha = Math.max(min, Math.min(max, alpha));
 
         String label = alpha >= 0.60 ? "EXACT_ANCHORED" : (alpha <= 0.42 ? "SEMANTIC_LEANING" : "BALANCED");

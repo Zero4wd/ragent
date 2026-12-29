@@ -162,6 +162,22 @@ class AdaptiveRrfPostProcessorTest {
         assertEquals("k1", out.get(0).getId());
     }
 
+    @Test
+    void shouldClampKeywordShareWithinUnitIntervalWhenBoundsMisconfigured() {
+        SearchChannelProperties props = new SearchChannelProperties();
+        props.getFusion().getAdaptive().setMinKeywordShare(1.2);
+        props.getFusion().getAdaptive().setMaxKeywordShare(1.8);
+        QueryProfileAnalyzer.QueryProfile high = analyzer.analyze("iPhone 17 256GB", props.getFusion().getAdaptive());
+        assertTrue(high.keywordShare() <= 1.0, "关键词份额不得超过 1.0，避免向量权重为负");
+        assertTrue(high.vectorMultiplier() >= 0.0);
+
+        props.getFusion().getAdaptive().setMinKeywordShare(-1.0);
+        props.getFusion().getAdaptive().setMaxKeywordShare(-0.5);
+        QueryProfileAnalyzer.QueryProfile low = analyzer.analyze("iPhone 17 256GB", props.getFusion().getAdaptive());
+        assertTrue(low.keywordShare() >= 0.0, "关键词份额不得低于 0，避免关键词权重为负");
+        assertTrue(low.keywordMultiplier() >= 0.0);
+    }
+
     private SearchContext context(String question, int candidateLimit) {
         return SearchContext.builder()
                 .question(question)

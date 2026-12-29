@@ -140,6 +140,22 @@ class LuceneKeywordStoreTest {
         assertFalse(store.search("增值税", List.of("kb-other"), 5).isEmpty(), "删除其他知识库不应误删当前库");
     }
 
+    @Test
+    void deleteDocumentIndexShouldScopeByCollectionWhenDocShared() {
+        String sharedDocId = "shared-doc-100";
+        store.indexDocumentChunks("kb-a", sharedDocId, List.of(
+                embedded("c-a1", 0, List.of("售后"), "A库专属售后退货条款说明")
+        ));
+        store.indexDocumentChunks("kb-b", sharedDocId, List.of(
+                embedded("c-b1", 0, List.of("售后"), "B库专属售后退货条款说明")
+        ));
+
+        store.deleteDocumentIndex("kb-a", sharedDocId);
+
+        assertTrue(store.search("售后", List.of("kb-a"), 5).isEmpty(), "目标知识库下的文档应被删除");
+        assertEquals(1, store.search("售后", List.of("kb-b"), 5).size(), "其他知识库下同 docId 的文档不应被误删");
+    }
+
     private float scoreOf(List<RetrievedChunk> chunks, String id) {
         return chunks.stream()
                 .filter(c -> id.equals(c.getId()))
