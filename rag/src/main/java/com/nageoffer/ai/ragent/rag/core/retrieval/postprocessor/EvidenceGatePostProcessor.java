@@ -43,11 +43,16 @@ public class EvidenceGatePostProcessor implements SearchResultPostProcessor, Ini
     private final SearchChannelProperties searchChannelProperties;
     private final RAGConfigProperties ragConfigProperties;
 
+    private static final String MODE_LEGACY = "legacy";
+
     /**
-     * 闸门的唯一判据来自精排
+     * 闸门的唯一判据来自精排（仅 legacy 模式启用；adaptive 模式由 AdaptiveEvidenceGatePostProcessor 接管）
      */
     @Override
     public void afterPropertiesSet() {
+        if (!MODE_LEGACY.equalsIgnoreCase(searchChannelProperties.getEvidence().getMode())) {
+            return;
+        }
         double minRerankScore = searchChannelProperties.getEvidence().getMinRerankScore();
         if (minRerankScore > 0 && Boolean.FALSE.equals(ragConfigProperties.getRerankEnabled())) {
             throw new IllegalStateException(String.format(
@@ -69,7 +74,8 @@ public class EvidenceGatePostProcessor implements SearchResultPostProcessor, Ini
 
     @Override
     public boolean isEnabled(SearchContext context) {
-        return searchChannelProperties.getEvidence().getMinRerankScore() > 0;
+        return MODE_LEGACY.equalsIgnoreCase(searchChannelProperties.getEvidence().getMode())
+                && searchChannelProperties.getEvidence().getMinRerankScore() > 0;
     }
 
     @Override

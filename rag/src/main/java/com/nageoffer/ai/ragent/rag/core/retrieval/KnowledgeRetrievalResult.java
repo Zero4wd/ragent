@@ -35,7 +35,17 @@ import java.util.stream.Collectors;
 
 public record KnowledgeRetrievalResult(List<RetrievedChunk> chunks,
                                        Map<String, Set<String>> intentIdsByChunkKey,
-                                       Set<String> directedIntentIds) {
+                                       Set<String> directedIntentIds,
+                                       String clarificationHint) {
+
+    /**
+     * 兼容不带门控澄清提示的三参数构造：默认无澄清提示
+     */
+    public KnowledgeRetrievalResult(List<RetrievedChunk> chunks,
+                                   Map<String, Set<String>> intentIdsByChunkKey,
+                                   Set<String> directedIntentIds) {
+        this(chunks, intentIdsByChunkKey, directedIntentIds, null);
+    }
 
     public KnowledgeRetrievalResult {
         chunks = chunks == null ? List.of() : chunks;
@@ -43,6 +53,7 @@ public record KnowledgeRetrievalResult(List<RetrievedChunk> chunks,
         directedIntentIds = directedIntentIds == null
                 ? Set.of()
                 : Set.copyOf(directedIntentIds);
+        clarificationHint = StrUtil.blankToDefault(clarificationHint, null);
     }
 
     public static KnowledgeRetrievalResult empty() {

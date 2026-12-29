@@ -363,11 +363,51 @@ public class SearchChannelProperties implements InitializingBean {
     public static class Evidence {
 
         /**
-         * 最低精排分 0~1
+         * 门控模式：legacy（默认，仅依赖精排分的二值开关门控）/ adaptive（无精排也能生效的三级约束覆盖度门控）
+         */
+        private String mode = "legacy";
+
+        /**
+         * 最低精排分 0~1（仅 mode=legacy 生效）
          * 整批最高分低于此值则整批丢弃 判为没检索到相关内容
          * 与 {@link Scope#confidenceThreshold} 的意图分不是一套量纲 共用会让调证据过滤连带改掉作用域收窄
          * <=0 关闭；无分可读时（精排关闭或降级 noop）放行
          */
         private double minRerankScore = 0.2;
+
+        /**
+         * adaptive 模式专属参数
+         */
+        private AdaptiveGate adaptive = new AdaptiveGate();
+
+        @Data
+        public static class AdaptiveGate {
+
+            /**
+             * 放行证据分下限（有精排分时取最高精排分；无精排分时取头部证据的查询实义词项覆盖率）
+             */
+            private double passScoreThreshold = 0.55;
+
+            /**
+             * 拒答证据分下限：证据分低于该值直接判为未检索到相关资料
+             */
+            private double rejectScoreThreshold = 0.25;
+
+            /**
+             * 硬约束覆盖率下限（0~1）：默认 1.0 表示所有识别出的硬约束均被证据覆盖才允许 PASS，
+             * 任一否定前提/型号锚点未覆盖即进入 CLARIFY 追问，避免「部分条件满足」被误当成「条件满足」
+             */
+            private double constraintCoverageThreshold = 1.0;
+
+            /**
+             * 参与约束覆盖评估的头部候选条数
+             */
+            private int maxEvidenceScan = 5;
+
+            /**
+             * 澄清话术里最多列举的候选文档主题数
+             */
+            private int clarifyMaxTopics = 2;
+        }
     }
 }

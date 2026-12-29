@@ -62,6 +62,11 @@ public class RetrievalContext {
     private Set<String> eligibleIntentIds = Set.of();
 
     /**
+     * 证据门控生成的澄清话术（可选）：非空时上层直接向用户返回该话术，跳过 LLM 生成
+     */
+    private String clarificationHint;
+
+    /**
      * 是否存在 KB 上下文
      */
     public boolean hasKb() {

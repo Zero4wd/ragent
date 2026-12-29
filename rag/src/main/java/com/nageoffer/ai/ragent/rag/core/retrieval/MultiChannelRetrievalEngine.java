@@ -93,7 +93,8 @@ public class MultiChannelRetrievalEngine {
         return new KnowledgeRetrievalResult(
                 chunks,
                 deriveAttribution(chunks, context.getRetrievalScope()),
-                context.getRetrievalScope().directedIntentIds());
+                context.getRetrievalScope().directedIntentIds(),
+                context.getClarificationHint());
     }
 
     /**
