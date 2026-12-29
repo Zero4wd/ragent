@@ -182,9 +182,13 @@ rag:
         timeout-seconds: 10
         api-key: ${YDC_API_KEY:}
     fusion:
-      strategy: rrf
+      strategy: rrf               # rrf 固定权重融合 | adaptive-rrf 查询特征自适应动态权重融合 | off 关闭融合
       rrf-k: 20                   # 候选池通常仅 20~40 条，k=60 会过度平滑名次；调低至 20 让头部更有区分度（配合「检索归因」日志校准）
       rerank-candidate-limit: 40  # ② RRF 融合后送入 Rerank 的候选池上限，<=0 不截断（经验值 40~100）
+      adaptive:                   # 仅 strategy=adaptive-rrf 时生效：alpha=0.5 时等价于原版等权 RRF
+        min-keyword-share: 0.25
+        max-keyword-share: 0.85
+        semantic-query-discount: 0.10
       channel-weights:
         vector: 1.0
         keyword: 1.0

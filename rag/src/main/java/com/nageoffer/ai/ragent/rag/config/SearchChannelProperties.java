@@ -271,7 +271,7 @@ public class SearchChannelProperties implements InitializingBean {
 
         /**
          * 融合策略
-         * rrf 倒数名次融合（当前唯一实现），off 关闭融合直接透传
+         * rrf 固定权重倒数名次融合，adaptive-rrf 查询特征自适应动态权重倒数名次融合，off 关闭融合直接透传
          */
         private String strategy = "rrf";
 
@@ -297,6 +297,30 @@ public class SearchChannelProperties implements InitializingBean {
          * 一个新接入 / 噪声较多的通道会与最可信通道在每个名次上平起平坐。加权后 delta = 权重 / (k + rank)
          */
         private ChannelWeights channelWeights = new ChannelWeights();
+
+        /**
+         * adaptive-rrf 自适应权重参数（仅 strategy=adaptive-rrf 时生效）
+         */
+        private Adaptive adaptive = new Adaptive();
+    }
+
+    @Data
+    public static class Adaptive {
+
+        /**
+         * 关键词通道最小份额（语义倾向最强的查询取下界），有效区间 (0, 1)
+         */
+        private double minKeywordShare = 0.25;
+
+        /**
+         * 关键词通道最大份额（精确型号 / 错误码等强锚点查询取上界），有效区间 (0, 1) 且大于 minKeywordShare
+         */
+        private double maxKeywordShare = 0.85;
+
+        /**
+         * 长自然语言疑问句且无精确锚点时，对关键词份额的折减量（让位给语义向量通道）
+         */
+        private double semanticQueryDiscount = 0.10;
     }
 
     @Data
