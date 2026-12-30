@@ -20,7 +20,9 @@ package com.nageoffer.ai.ragent.rag.service.handler;
 import com.nageoffer.ai.ragent.framework.web.StreamTaskManager;
 import com.nageoffer.ai.ragent.infra.chat.StreamCallback;
 import com.nageoffer.ai.ragent.infra.config.AIModelProperties;
+import com.nageoffer.ai.ragent.rag.config.RAGConfigProperties;
 import com.nageoffer.ai.ragent.rag.core.memory.ConversationMemoryService;
+import com.nageoffer.ai.ragent.rag.core.source.CitationGuardStreamCallback;
 import com.nageoffer.ai.ragent.rag.service.ConversationGroupService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -38,9 +40,13 @@ public class StreamCallbackFactory {
     private final ConversationMemoryService memoryService;
     private final ConversationGroupService conversationGroupService;
     private final StreamTaskManager taskManager;
+    private final RAGConfigProperties ragConfigProperties;
 
     /**
      * 创建聊天事件处理器
+     * <p>
+     * 开启 {@code rag.citation.guard.enabled} 时在外层装饰引用一致性守卫，
+     * 使实时 SSE 推送与完成时落库的 assistant 消息共用同一份过滤后的正文
      *
      * @param emitter        SSE 发射器
      * @param conversationId 会话ID
@@ -60,6 +66,11 @@ public class StreamCallbackFactory {
                 .taskManager(taskManager)
                 .build();
 
-        return new StreamChatEventHandler(params);
+        StreamCallback handler = new StreamChatEventHandler(params);
+        if (Boolean.TRUE.equals(ragConfigProperties.getCitationGuardEnabled())) {
+            boolean bareBracket = Boolean.TRUE.equals(ragConfigProperties.getCitationGuardBareBracket());
+            return new CitationGuardStreamCallback(handler, bareBracket);
+        }
+        return handler;
     }
 }

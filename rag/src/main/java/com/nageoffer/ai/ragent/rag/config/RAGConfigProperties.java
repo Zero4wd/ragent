@@ -79,4 +79,23 @@ public class RAGConfigProperties {
      */
     @Value("${rag.citation.enabled:false}")
     private Boolean citationEnabled;
+
+    /**
+     * 行内引用一致性守卫开关
+     * <p>
+     * 开启后通过流式回调装饰器过滤越界编号、显示编号与锚点编号不一致等非法引用标记，
+     * 仅移除非法引用标记、保留正文，实时 SSE 与落库文本同步生效
+     * 默认值：{@code false}
+     */
+    @Value("${rag.citation.guard.enabled:false}")
+    private Boolean citationGuardEnabled;
+
+    /**
+     * 引用守卫是否同时处理裸编号 {@code [N]}（默认仅处理标准 {@code [N](#cite-N)} 格式）
+     * <p>
+     * 裸编号可能与代码中的数组下标字面量混淆，因此默认关闭
+     * 默认值：{@code false}
+     */
+    @Value("${rag.citation.guard.bare-bracket:false}")
+    private Boolean citationGuardBareBracket;
 }

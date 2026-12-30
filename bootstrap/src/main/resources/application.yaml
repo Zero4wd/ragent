@@ -136,6 +136,9 @@ rag:
 
   citation:
     enabled: true
+    guard:
+      enabled: false       # 行内引用一致性守卫：过滤越界编号、显示与锚点编号不一致的非法角标（仅移除标记保留正文）
+      bare-bracket: false  # 是否同时过滤裸 [N] 编号；代码数组字面量可能与之形似，默认关闭
 
   rate-limit:
     global:
