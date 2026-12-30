@@ -247,6 +247,12 @@ ai:
       endpoints:
         chat: /v1/chat/completions
         embedding: /v1/embeddings
+    volcengine:
+      url: https://ark.cn-beijing.volces.com
+      api-key: ${ARK_API_KEY:}
+      endpoints:
+        chat: /api/v3/chat/completions
+        embedding: /api/v3/embeddings
     deepseek:
       url: https://api.deepseek.com
       api-key: ${DEEPSEEK_API_KEY:}
