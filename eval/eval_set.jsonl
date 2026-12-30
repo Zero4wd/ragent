@@ -1,0 +1,200 @@
+{"id": "fact-001", "split": "dev", "type": "FACT", "question": "JVM 哪个运行时内存区域不会发生 OOM，栈帧里存了哪些结构？", "gold_chunk_ids": ["jvm-01-runtime-area-s1"]}
+{"id": "fact-002", "split": "test", "type": "FACT", "question": "JVM 堆内存耗尽时抛出什么异常，新生代包含哪三块区域？", "gold_chunk_ids": ["jvm-01-runtime-area-s2"]}
+{"id": "fact-003", "split": "dev", "type": "FACT", "question": "JDK 8 之后方法区用什么替代永久代，存储位置在哪里？", "gold_chunk_ids": ["jvm-01-runtime-area-s3"]}
+{"id": "fact-004", "split": "test", "type": "FACT", "question": "HotSpot 默认用什么方式定位对象地址，直接内存为什么不属于 JVM 堆？", "gold_chunk_ids": ["jvm-01-runtime-area-s4"]}
+{"id": "fact-005", "split": "dev", "type": "FACT", "question": "软引用和弱引用指向的对象分别在什么时候被回收？", "gold_chunk_ids": ["jvm-02-gc-algorithm-s2"]}
+{"id": "fact-006", "split": "test", "type": "FACT", "question": "标记-清除、复制和标记-整理算法各自的空间与移动代价是什么？", "gold_chunk_ids": ["jvm-02-gc-algorithm-s3"]}
+{"id": "fact-007", "split": "dev", "type": "FACT", "question": "新生代 Eden 与 Survivor 默认比例是多少，对象晋升老年代的年龄阈值怎么控制？", "gold_chunk_ids": ["jvm-02-gc-algorithm-s4"]}
+{"id": "fact-008", "split": "test", "type": "FACT", "question": "CMS 收集器为什么容易产生浮动垃圾并触发 Concurrent Mode Failure？", "gold_chunk_ids": ["jvm-03-collectors-s1"]}
+{"id": "fact-009", "split": "dev", "type": "FACT", "question": "G1 并发全局标记在堆占用达到哪个参数设定的比例阈值时启动？", "gold_chunk_ids": ["jvm-03-collectors-s3"]}
+{"id": "fact-010", "split": "test", "type": "FACT", "question": "JVM 类加载准备阶段对 static int 和 static final 常量分别赋什么值？", "gold_chunk_ids": ["jvm-04-classloading-s1"]}
+{"id": "fact-011", "split": "dev", "type": "FACT", "question": "通过子类引用父类静态字段或引用编译期 static final 常量会触发子类初始化吗？", "gold_chunk_ids": ["jvm-04-classloading-s2"]}
+{"id": "fact-012", "split": "test", "type": "FACT", "question": "JDBC 驱动加载为什么要用线程上下文类加载器打破双亲委派？", "gold_chunk_ids": ["jvm-04-classloading-s4"]}
+{"id": "fact-013", "split": "dev", "type": "FACT", "question": "JVM 参数 -Xms 和 -Xmx 设为相等有什么好处，-XX:+HeapDumpOnOutOfMemoryError 做什么用？", "gold_chunk_ids": ["jvm-05-troubleshoot-s1"]}
+{"id": "fact-014", "split": "test", "type": "FACT", "question": "JVM 抛出 Metaspace OOM 和 Direct buffer memory OOM 各是什么起因？", "gold_chunk_ids": ["jvm-05-troubleshoot-s2"]}
+{"id": "fact-015", "split": "dev", "type": "FACT", "question": "用 MAT 分析堆转储时如何通过支配树和 GC Roots 链定位内存泄漏？", "gold_chunk_ids": ["jvm-05-troubleshoot-s3"]}
+{"id": "fact-016", "split": "test", "type": "FACT", "question": "什么是 MySQL 二级索引回表，覆盖索引如何避免回表？", "gold_chunk_ids": ["mysql-01-index-s2"]}
+{"id": "fact-017", "split": "dev", "type": "FACT", "question": "联合索引 (a, b, c) 的最左前缀原则和范围条件中断规则是什么？", "gold_chunk_ids": ["mysql-01-index-s3"]}
+{"id": "fact-018", "split": "test", "type": "FACT", "question": "为什么写 LIKE '%abc' 和索引列加函数会失效，全表扫描一定是误用索引吗？", "gold_chunk_ids": ["mysql-01-index-s4"]}
+{"id": "fact-019", "split": "dev", "type": "FACT", "question": "InnoDB 的原子性和持久性分别由什么日志来保证？", "gold_chunk_ids": ["mysql-02-transaction-s1"]}
+{"id": "fact-020", "split": "test", "type": "FACT", "question": "MySQL InnoDB 默认事务隔离级别是什么，能避免哪些并发读异常？", "gold_chunk_ids": ["mysql-02-transaction-s2"]}
+{"id": "fact-021", "split": "dev", "type": "FACT", "question": "不可重复读和幻读在现象上有什么区别？", "gold_chunk_ids": ["mysql-02-transaction-s3"]}
+{"id": "fact-022", "split": "test", "type": "FACT", "question": "InnoDB MVCC 的行隐藏字段和 undo log 版本链是怎么组织的？", "gold_chunk_ids": ["mysql-03-mvcc-s1"]}
+{"id": "fact-023", "split": "dev", "type": "FACT", "question": "ReadView 中 min_trx_id、max_trx_id 和 m_ids 如何判断版本可见性？", "gold_chunk_ids": ["mysql-03-mvcc-s2"]}
+{"id": "fact-024", "split": "test", "type": "FACT", "question": "哪些 SQL 操作属于当前读，普通 SELECT 快照读加锁吗？", "gold_chunk_ids": ["mysql-03-mvcc-s4"]}
+{"id": "fact-025", "split": "dev", "type": "FACT", "question": "Next-Key Lock 和间隙锁分别锁住什么范围，为什么 UPDATE 无索引条件会锁很多行？", "gold_chunk_ids": ["mysql-04-lock-s1"]}
+{"id": "fact-026", "split": "test", "type": "FACT", "question": "InnoDB 表级意向锁有什么作用，意向锁之间冲突吗？", "gold_chunk_ids": ["mysql-04-lock-s2"]}
+{"id": "fact-027", "split": "dev", "type": "FACT", "question": "innodb_lock_wait_timeout 超时后是回滚整个事务还是最后一条语句？", "gold_chunk_ids": ["mysql-04-lock-s4"]}
+{"id": "fact-028", "split": "test", "type": "FACT", "question": "一条 SELECT SQL 从连接到返回经过 MySQL 哪几个组件处理？", "gold_chunk_ids": ["mysql-05-sql-optimize-s1"]}
+{"id": "fact-029", "split": "dev", "type": "FACT", "question": "EXPLAIN 中 type=ALL、Using filesort 和 Using index 各说明什么？", "gold_chunk_ids": ["mysql-05-sql-optimize-s2"]}
+{"id": "fact-030", "split": "test", "type": "FACT", "question": "索引选择性接近 1 代表什么，为什么索引不是建得越多越好？", "gold_chunk_ids": ["mysql-05-sql-optimize-s4"]}
+{"id": "fact-031", "split": "dev", "type": "FACT", "question": "TCP 三次握手每一步的 SYN、ACK 标志和序列号如何变化？", "gold_chunk_ids": ["net-01-tcp-handshake-s1"]}
+{"id": "fact-032", "split": "test", "type": "FACT", "question": "TCP TIME_WAIT 状态为什么持续 2MSL，有什么作用？", "gold_chunk_ids": ["net-01-tcp-handshake-s3"]}
+{"id": "fact-033", "split": "dev", "type": "FACT", "question": "SYN Flood 攻击如何耗尽半连接队列，SYN Cookies 怎么防护？", "gold_chunk_ids": ["net-01-tcp-handshake-s4"]}
+{"id": "fact-034", "split": "test", "type": "FACT", "question": "TCP 快速重传在什么条件下触发，SACK 选项起什么作用？", "gold_chunk_ids": ["net-02-tcp-reliable-s1"]}
+{"id": "fact-035", "split": "dev", "type": "FACT", "question": "TCP 拥塞控制慢启动和拥塞避免阶段 cwnd 分别怎么增长？", "gold_chunk_ids": ["net-02-tcp-reliable-s3"]}
+{"id": "fact-036", "split": "test", "type": "FACT", "question": "HTTP/1.1 持久连接的队头阻塞是什么原因，浏览器怎么缓解？", "gold_chunk_ids": ["net-03-http-https-s1"]}
+{"id": "fact-037", "split": "dev", "type": "FACT", "question": "HTTP/2 多路复用为什么还会遇到 TCP 层队头阻塞？", "gold_chunk_ids": ["net-03-http-https-s2"]}
+{"id": "fact-038", "split": "test", "type": "FACT", "question": "HTTP 状态码 301、302、401、403、502、504 各代表什么含义？", "gold_chunk_ids": ["net-03-http-https-s4"]}
+{"id": "fact-039", "split": "dev", "type": "FACT", "question": "DNS 递归查询和迭代查询分别发生在哪些角色之间？", "gold_chunk_ids": ["net-04-dns-cdn-s1"]}
+{"id": "fact-040", "split": "test", "type": "FACT", "question": "CNAME 记录在网站接入 CDN 时起到什么作用？", "gold_chunk_ids": ["net-04-dns-cdn-s2"]}
+{"id": "fact-041", "split": "dev", "type": "FACT", "question": "HTTP 强缓存和协商缓存分别由哪些响应头和状态码控制？", "gold_chunk_ids": ["net-04-dns-cdn-s3"]}
+{"id": "fact-042", "split": "test", "type": "FACT", "question": "CIDR 写法 192.168.1.0/24 的子网掩码和可用主机地址数是多少？", "gold_chunk_ids": ["net-05-ip-route-s1"]}
+{"id": "fact-043", "split": "dev", "type": "FACT", "question": "访问跨网段 IP 时 ARP 协议查询的是谁的 MAC 地址？", "gold_chunk_ids": ["net-05-ip-route-s2"]}
+{"id": "fact-044", "split": "test", "type": "FACT", "question": "OSPF 和 RIP 分别基于什么路由算法与度量指标？", "gold_chunk_ids": ["net-05-ip-route-s3"]}
+{"id": "fact-045", "split": "dev", "type": "FACT", "question": "traceroute 怎么利用 IP 首部 TTL 字段逐跳定位路由路径？", "gold_chunk_ids": ["net-05-ip-route-s4"]}
+{"id": "fact-046", "split": "test", "type": "FACT", "question": "进程和线程在地址空间共享与资源分配上有什么根本区别？", "gold_chunk_ids": ["os-01-process-thread-s1"]}
+{"id": "fact-047", "split": "dev", "type": "FACT", "question": "Linux 下无亲缘关系的两个进程间通信有哪些常见 IPC 方式，共享内存为何快？", "gold_chunk_ids": ["os-01-process-thread-s2"]}
+{"id": "fact-048", "split": "test", "type": "FACT", "question": "Java 虚拟线程相比平台线程轻量在哪里，什么情况下会钉住载体线程？", "gold_chunk_ids": ["os-01-process-thread-s3"]}
+{"id": "fact-049", "split": "dev", "type": "FACT", "question": "多级反馈队列调度算法如何避免长作业饥饿？", "gold_chunk_ids": ["os-02-scheduling-s2"]}
+{"id": "fact-050", "split": "test", "type": "FACT", "question": "进程或线程上下文切换的具体开销来自哪些方面？", "gold_chunk_ids": ["os-02-scheduling-s3"]}
+{"id": "fact-051", "split": "dev", "type": "FACT", "question": "非抢占式调度下出现死循环任务会有什么后果？", "gold_chunk_ids": ["os-02-scheduling-s4"]}
+{"id": "fact-052", "split": "test", "type": "FACT", "question": "死锁产生的四个必要条件具体是哪四个？", "gold_chunk_ids": ["os-03-deadlock-s1"]}
+{"id": "fact-053", "split": "dev", "type": "FACT", "question": "多账户转账加锁时怎样通过统一加锁顺序破坏死锁条件？", "gold_chunk_ids": ["os-03-deadlock-s2"]}
+{"id": "fact-054", "split": "test", "type": "FACT", "question": "Java 程序发生死锁怎么用 jstack 定位持锁线程？", "gold_chunk_ids": ["os-03-deadlock-s4"]}
+{"id": "fact-055", "split": "dev", "type": "FACT", "question": "FIFO 页面置换的 Belady 异常是什么，LRU 按什么标准淘汰页面？", "gold_chunk_ids": ["os-04-memory-s2"]}
+{"id": "fact-056", "split": "test", "type": "FACT", "question": "分页和分段存储在碎片类型与地址单位上有什么区别？", "gold_chunk_ids": ["os-04-memory-s3"]}
+{"id": "fact-057", "split": "dev", "type": "FACT", "question": "Linux 硬链接和软链接在 inode 与跨文件系统方面有何不同？", "gold_chunk_ids": ["os-05-filesystem-io-s1"]}
+{"id": "fact-058", "split": "test", "type": "FACT", "question": "五种 IO 模型中哪一种是异步 IO，IO 多路复用属于同步还是异步？", "gold_chunk_ids": ["os-05-filesystem-io-s2"]}
+{"id": "fact-059", "split": "dev", "type": "FACT", "question": "epoll 相比 select 在数据结构和就绪事件查找复杂度上有什么改进？", "gold_chunk_ids": ["os-05-filesystem-io-s3"]}
+{"id": "fact-060", "split": "test", "type": "FACT", "question": "sendfile 零拷贝相比传统 read 加 write 减少了哪些拷贝和上下文切换？", "gold_chunk_ids": ["os-05-filesystem-io-s4"]}
+{"id": "fact-061", "split": "dev", "type": "FACT", "question": "Redis SDS 相比 C 语言原生字符数组有哪些优势？", "gold_chunk_ids": ["redis-01-data-structure-s1"]}
+{"id": "fact-062", "split": "test", "type": "FACT", "question": "Redis 中 Hash 和 List 在元素少时分别用什么紧凑编码？", "gold_chunk_ids": ["redis-01-data-structure-s2"]}
+{"id": "fact-063", "split": "dev", "type": "FACT", "question": "Redis ZSet 为什么采用跳表加 dict 组合，相比 Set 多了什么能力？", "gold_chunk_ids": ["redis-01-data-structure-s3"]}
+{"id": "fact-064", "split": "test", "type": "FACT", "question": "热点 key 过期导致缓存击穿时互斥锁重建和逻辑过期各有什么优缺点？", "gold_chunk_ids": ["redis-02-cache-problem-s2"]}
+{"id": "fact-065", "split": "dev", "type": "FACT", "question": "给批量缓存 TTL 加随机偏移量主要解决什么问题？", "gold_chunk_ids": ["redis-02-cache-problem-s3"]}
+{"id": "fact-066", "split": "test", "type": "FACT", "question": "Cache Aside 模式更新数据时为什么先更新数据库再删除缓存？", "gold_chunk_ids": ["redis-02-cache-problem-s4"]}
+{"id": "fact-067", "split": "dev", "type": "FACT", "question": "AOF appendfsync 的 always、everysec、no 三种策略在性能和丢数据上有什么差异？", "gold_chunk_ids": ["redis-03-persistence-s2"]}
+{"id": "fact-068", "split": "test", "type": "FACT", "question": "Redis 4.0 混合持久化生成的 AOF 文件由哪两部分组成？", "gold_chunk_ids": ["redis-03-persistence-s3"]}
+{"id": "fact-069", "split": "dev", "type": "FACT", "question": "Redis 重启恢复数据时同时存在 RDB 和 AOF 文件会优先加载哪个？", "gold_chunk_ids": ["redis-03-persistence-s4"]}
+{"id": "fact-070", "split": "test", "type": "FACT", "question": "Sentinel 主观下线 SDOWN 和客观下线 ODOWN 的判定条件有什么区别？", "gold_chunk_ids": ["redis-04-ha-s2"]}
+{"id": "fact-071", "split": "dev", "type": "FACT", "question": "Redis Cluster 有多少个哈希槽，hash tag 有什么作用？", "gold_chunk_ids": ["redis-04-ha-s3"]}
+{"id": "fact-072", "split": "test", "type": "FACT", "question": "Redis min-replicas-to-write 参数主要缓解什么故障导致的数据丢失或脑裂问题？", "gold_chunk_ids": ["redis-04-ha-s4"]}
+{"id": "fact-073", "split": "dev", "type": "FACT", "question": "Redis 分布式锁用 SET key value NX PX 比 SETNX 后再 EXPIRE 好在哪里？", "gold_chunk_ids": ["redis-05-distributed-lock-s1"]}
+{"id": "fact-074", "split": "test", "type": "FACT", "question": "为什么释放 Redis 锁要用 Lua 脚本先 get 比较 value 再 del？", "gold_chunk_ids": ["redis-05-distributed-lock-s2"]}
+{"id": "fact-075", "split": "dev", "type": "FACT", "question": "RedLock 算法默认需要在多少个独立主节点上加锁成功才算成功？", "gold_chunk_ids": ["redis-05-distributed-lock-s4"]}
+{"id": "fact-076", "split": "test", "type": "FACT", "question": "ZooKeeper 和 Eureka 在发生网络分区时分别倾向 CP 还是 AP？", "gold_chunk_ids": ["sd-01-cap-base-s2"]}
+{"id": "fact-077", "split": "dev", "type": "FACT", "question": "BASE 理论的基本可用、软状态和最终一致性分别指什么？", "gold_chunk_ids": ["sd-01-cap-base-s3"]}
+{"id": "fact-078", "split": "test", "type": "FACT", "question": "CAP 中的 C 和数据库 ACID 中的 C 有什么区别？", "gold_chunk_ids": ["sd-01-cap-base-s4"]}
+{"id": "fact-079", "split": "dev", "type": "FACT", "question": "HTTP 的 PUT、DELETE 和 POST 在幂等性上有什么区别？", "gold_chunk_ids": ["sd-02-idempotency-s1"]}
+{"id": "fact-080", "split": "test", "type": "FACT", "question": "单独用 Redis SET NX 做防重令牌有什么跨存储一致性缺陷？", "gold_chunk_ids": ["sd-02-idempotency-s3"]}
+{"id": "fact-081", "split": "dev", "type": "FACT", "question": "支付回调接口用 UPDATE ... WHERE status='UNPAID' 怎么实现幂等？", "gold_chunk_ids": ["sd-02-idempotency-s4"]}
+{"id": "fact-082", "split": "test", "type": "FACT", "question": "固定窗口计数器限流的临界突刺问题是怎么发生的？", "gold_chunk_ids": ["sd-03-ratelimit-s1"]}
+{"id": "fact-083", "split": "dev", "type": "FACT", "question": "Redis ZSet 怎么实现精确滑动窗口限流？", "gold_chunk_ids": ["sd-03-ratelimit-s2"]}
+{"id": "fact-084", "split": "test", "type": "FACT", "question": "令牌桶算法为什么能在限制平均速率的同时允许一定突发流量？", "gold_chunk_ids": ["sd-03-ratelimit-s4"]}
+{"id": "fact-085", "split": "dev", "type": "FACT", "question": "为什么消息消费端幂等通常采用业务唯一索引或版本号乐观锁实现？", "gold_chunk_ids": ["sd-04-mq-s2"]}
+{"id": "fact-086", "split": "test", "type": "FACT", "question": "RocketMQ 顺序消息中遇到持续失败的毒丸消息会怎样影响队列？", "gold_chunk_ids": ["sd-04-mq-s3"]}
+{"id": "fact-087", "split": "dev", "type": "FACT", "question": "消费组扩容消费者实例数就一定能消除消息积压吗，上限约束是什么？", "gold_chunk_ids": ["sd-04-mq-s4"]}
+{"id": "fact-088", "split": "test", "type": "FACT", "question": "快速排序、归并排序和堆排序的平均时间复杂度与稳定性分别如何？", "gold_chunk_ids": ["sd-05-algorithm-s1"]}
+{"id": "fact-089", "split": "dev", "type": "FACT", "question": "Java Arrays.sort 对基本类型数组和对象数组分别使用什么排序算法？", "gold_chunk_ids": ["sd-05-algorithm-s2"]}
+{"id": "fact-090", "split": "test", "type": "FACT", "question": "二分查找第一个大于等于 target 的位置（lower_bound）边界怎么收缩？", "gold_chunk_ids": ["sd-05-algorithm-s4"]}
+{"id": "prin-001", "split": "dev", "type": "PRINCIPLE", "question": "Java 中哪些对象引用可以作为垃圾回收的 GC Roots？", "gold_chunk_ids": ["jvm-02-gc-algorithm-s1"]}
+{"id": "prin-002", "split": "test", "type": "PRINCIPLE", "question": "G1 收集器中的 Humongous Region 用来存多大的对象？", "gold_chunk_ids": ["jvm-03-collectors-s2"]}
+{"id": "prin-003", "split": "dev", "type": "PRINCIPLE", "question": "ZGC 采用什么技术把停顿控制在毫秒级甚至亚毫秒级？", "gold_chunk_ids": ["jvm-03-collectors-s4"]}
+{"id": "prin-004", "split": "test", "type": "PRINCIPLE", "question": "双亲委派模型的工作流程是什么，为什么能防止自定义 java.lang.String 覆盖核心类？", "gold_chunk_ids": ["jvm-04-classloading-s3"]}
+{"id": "prin-005", "split": "dev", "type": "PRINCIPLE", "question": "Linux 下 Java 进程 CPU 飙高如何用 top 和 jstack 定位到具体线程栈？", "gold_chunk_ids": ["jvm-05-troubleshoot-s4"]}
+{"id": "prin-006", "split": "test", "type": "PRINCIPLE", "question": "InnoDB 为什么选 B+ 树而不选 B 树作为索引结构？", "gold_chunk_ids": ["mysql-01-index-s1"]}
+{"id": "prin-007", "split": "dev", "type": "PRINCIPLE", "question": "为什么长事务会导致 undo 膨胀并阻塞后续 DDL？", "gold_chunk_ids": ["mysql-02-transaction-s4"]}
+{"id": "prin-008", "split": "test", "type": "PRINCIPLE", "question": "RC 和 RR 隔离级别生成 ReadView 的时机差异如何造成结果不同？", "gold_chunk_ids": ["mysql-03-mvcc-s3"]}
+{"id": "prin-009", "split": "dev", "type": "PRINCIPLE", "question": "为什么长查询未提交时执行 ALTER TABLE 会连累后续普通 SELECT 查询？", "gold_chunk_ids": ["mysql-04-lock-s3"]}
+{"id": "prin-010", "split": "test", "type": "PRINCIPLE", "question": "深分页 LIMIT 1000000, 20 为什么慢，延迟关联怎么优化？", "gold_chunk_ids": ["mysql-05-sql-optimize-s3"]}
+{"id": "prin-011", "split": "dev", "type": "PRINCIPLE", "question": "为什么 TCP 关闭连接通常需要四次挥手而不是三次？", "gold_chunk_ids": ["net-01-tcp-handshake-s2"]}
+{"id": "prin-012", "split": "test", "type": "PRINCIPLE", "question": "TCP 接收方通告零窗口时发送方为什么要做窗口探测？", "gold_chunk_ids": ["net-02-tcp-reliable-s2"]}
+{"id": "prin-013", "split": "dev", "type": "PRINCIPLE", "question": "BBR 拥塞控制与 CUBIC 丢包驱动的主要区别是什么？", "gold_chunk_ids": ["net-02-tcp-reliable-s4"]}
+{"id": "prin-014", "split": "test", "type": "PRINCIPLE", "question": "TLS 握手中为什么先用非对称加密协商密钥，正式传输却用对称加密？", "gold_chunk_ids": ["net-03-http-https-s3"]}
+{"id": "prin-015", "split": "dev", "type": "PRINCIPLE", "question": "为什么服务器迁移 IP 做 DNS 切换前要先把 TTL 调低？", "gold_chunk_ids": ["net-04-dns-cdn-s4"]}
+{"id": "prin-016", "split": "test", "type": "PRINCIPLE", "question": "volatile 能保证 count++ 复合操作原子性吗，互斥锁起什么作用？", "gold_chunk_ids": ["os-01-process-thread-s4"]}
+{"id": "prin-017", "split": "dev", "type": "PRINCIPLE", "question": "进程处于阻塞态能直接转换到运行态吗，状态转换路径是什么？", "gold_chunk_ids": ["os-02-scheduling-s1"]}
+{"id": "prin-018", "split": "test", "type": "PRINCIPLE", "question": "银行家算法做资源分配前安全性检测的核心判断是什么？", "gold_chunk_ids": ["os-03-deadlock-s3"]}
+{"id": "prin-019", "split": "dev", "type": "PRINCIPLE", "question": "虚拟内存地址映射中 MMU 和 TLB 分别起什么作用？", "gold_chunk_ids": ["os-04-memory-s1"]}
+{"id": "prin-020", "split": "test", "type": "PRINCIPLE", "question": "什么是系统抖动 thrashing，怎么缓解？", "gold_chunk_ids": ["os-04-memory-s4"]}
+{"id": "prin-021", "split": "dev", "type": "PRINCIPLE", "question": "Redis 核心命令单线程执行为什么仍然很快？", "gold_chunk_ids": ["redis-01-data-structure-s4"]}
+{"id": "prin-022", "split": "test", "type": "PRINCIPLE", "question": "缓存穿透用布隆过滤器拦截的原理和误判特点是什么？", "gold_chunk_ids": ["redis-02-cache-problem-s1"]}
+{"id": "prin-023", "split": "dev", "type": "PRINCIPLE", "question": "RDB BGSAVE 通过什么机制实现子进程快照且不长期阻塞主线程？", "gold_chunk_ids": ["redis-03-persistence-s1"]}
+{"id": "prin-024", "split": "test", "type": "PRINCIPLE", "question": "Redis 主从复制中 repl_backlog 偏移量满足什么条件可以部分重同步？", "gold_chunk_ids": ["redis-04-ha-s1"]}
+{"id": "prin-025", "split": "dev", "type": "PRINCIPLE", "question": "Redisson 看门狗续期间隔是多少，手动指定 leaseTime 后还会续期吗？", "gold_chunk_ids": ["redis-05-distributed-lock-s3"]}
+{"id": "prin-026", "split": "test", "type": "PRINCIPLE", "question": "CAP 定理中的一致性、可用性和分区容错性分别指什么？", "gold_chunk_ids": ["sd-01-cap-base-s1"]}
+{"id": "prin-027", "split": "dev", "type": "PRINCIPLE", "question": "为什么数据库防重表唯一索引比先查后插更能防并发重复请求？", "gold_chunk_ids": ["sd-02-idempotency-s2"]}
+{"id": "prin-028", "split": "test", "type": "PRINCIPLE", "question": "漏桶算法为什么能保证下游获得恒定速率而不是突发流量？", "gold_chunk_ids": ["sd-03-ratelimit-s3"]}
+{"id": "prin-029", "split": "dev", "type": "PRINCIPLE", "question": "消息队列不丢消息需要生产端、Broker 和消费端各自做什么？", "gold_chunk_ids": ["sd-04-mq-s1"]}
+{"id": "prin-030", "split": "test", "type": "PRINCIPLE", "question": "二分查找写 mid = left + (right - left) / 2 是为了防止什么问题？", "gold_chunk_ids": ["sd-05-algorithm-s3"]}
+{"id": "comp-001", "split": "dev", "type": "COMPARE", "question": "进程切换和线程上下文切换相比，额外多了哪些地址空间相关开销？", "gold_chunk_ids": ["os-01-process-thread-s1", "os-02-scheduling-s3"]}
+{"id": "comp-002", "split": "test", "type": "COMPARE", "question": "InnoDB 当前读和 MVCC 快照读在加锁与版本选择上有什么区别？", "gold_chunk_ids": ["mysql-03-mvcc-s4", "mysql-03-mvcc-s1"]}
+{"id": "comp-003", "split": "dev", "type": "COMPARE", "question": "缓存击穿和缓存雪崩在触发原因上有什么区别，分别用什么手段预防？", "gold_chunk_ids": ["redis-02-cache-problem-s2", "redis-02-cache-problem-s3"]}
+{"id": "comp-004", "split": "test", "type": "COMPARE", "question": "布隆过滤器/空值缓存和互斥锁重建分别针对什么缓存异常问题？", "gold_chunk_ids": ["redis-02-cache-problem-s1", "redis-02-cache-problem-s2"]}
+{"id": "comp-005", "split": "dev", "type": "COMPARE", "question": "RDB 和 AOF 在持久化原理、恢复速度和数据丢失量上怎么对比？", "gold_chunk_ids": ["redis-03-persistence-s1", "redis-03-persistence-s2"]}
+{"id": "comp-006", "split": "test", "type": "COMPARE", "question": "Redis Cluster 槽位分片和 Sentinel 哨兵故障转移分别解决什么层面的高可用问题？", "gold_chunk_ids": ["redis-04-ha-s3", "redis-04-ha-s2"]}
+{"id": "comp-007", "split": "dev", "type": "COMPARE", "question": "Redisson 看门狗续期和 RedLock 多节点加锁各自要解决什么问题？", "gold_chunk_ids": ["redis-05-distributed-lock-s3", "redis-05-distributed-lock-s4"]}
+{"id": "comp-008", "split": "test", "type": "COMPARE", "question": "TCP 接收窗口 rwnd 流量控制和拥塞窗口 cwnd 拥塞控制控制的对象有什么本质区别？", "gold_chunk_ids": ["net-02-tcp-reliable-s2", "net-02-tcp-reliable-s3"]}
+{"id": "comp-009", "split": "dev", "type": "COMPARE", "question": "TCP 的 TIME_WAIT 和 SYN_SENT 状态分别在挥手还是握手阶段出现，进入条件是什么？", "gold_chunk_ids": ["net-01-tcp-handshake-s3", "net-01-tcp-handshake-s1"]}
+{"id": "comp-010", "split": "test", "type": "COMPARE", "question": "HTTP/2 多路复用和 CDN 就近接入分别优化了网络传输中的哪类延迟问题？", "gold_chunk_ids": ["net-03-http-https-s2", "net-04-dns-cdn-s2"]}
+{"id": "comp-011", "split": "dev", "type": "COMPARE", "question": "HTTP 强缓存和协商缓存在对源站请求次数上有什么区别，DNS 缓存超时又有什么影响？", "gold_chunk_ids": ["net-04-dns-cdn-s3", "net-04-dns-cdn-s4"]}
+{"id": "comp-012", "split": "test", "type": "COMPARE", "question": "MySQL B+ 树索引和 Redis ZSet 跳表有序结构各自擅长什么查询场景？", "gold_chunk_ids": ["mysql-01-index-s1", "redis-01-data-structure-s3"]}
+{"id": "comp-013", "split": "dev", "type": "COMPARE", "question": "MySQL 的行记录锁和意向锁在加锁粒度与相互兼容性上有什么不同？", "gold_chunk_ids": ["mysql-04-lock-s1", "mysql-04-lock-s2"]}
+{"id": "comp-014", "split": "test", "type": "COMPARE", "question": "RC 和 RR 下 ReadView 生成时机差异如何影响 m_ids 与可见版本？", "gold_chunk_ids": ["mysql-03-mvcc-s3", "mysql-03-mvcc-s2"]}
+{"id": "comp-015", "split": "dev", "type": "COMPARE", "question": "延迟关联和游标分页两种深分页优化方案各自依赖什么索引顺序条件？", "gold_chunk_ids": ["mysql-05-sql-optimize-s3", "mysql-01-index-s3"]}
+{"id": "comp-016", "split": "test", "type": "COMPARE", "question": "JVM 直接内存 OOM 与堆 OOM 在成因和排查方式上有什么区别？", "gold_chunk_ids": ["jvm-05-troubleshoot-s2", "jvm-05-troubleshoot-s1"]}
+{"id": "comp-017", "split": "dev", "type": "COMPARE", "question": "CMS 并发清除与 G1 基于 Region 优先级回收在内存碎片和停顿目标上有什么差异？", "gold_chunk_ids": ["jvm-03-collectors-s1", "jvm-03-collectors-s3"]}
+{"id": "comp-018", "split": "test", "type": "COMPARE", "question": "标记-清除与复制算法分别适合对象存活率什么样的内存区域？", "gold_chunk_ids": ["jvm-02-gc-algorithm-s3", "jvm-02-gc-algorithm-s4"]}
+{"id": "comp-019", "split": "dev", "type": "COMPARE", "question": "令牌桶和漏桶算法在限制平均速率和应对短时突发上如何取舍？", "gold_chunk_ids": ["sd-03-ratelimit-s4", "sd-03-ratelimit-s3"]}
+{"id": "comp-020", "split": "test", "type": "COMPARE", "question": "HTTP 301 永久重定向和 DNS CNAME 记录在协议层级与作用上有什么区别？", "gold_chunk_ids": ["net-03-http-https-s4", "net-04-dns-cdn-s2"]}
+{"id": "out-001", "split": "dev", "type": "OUT_OF_KB", "question": "Rust 语言的所有权和生命周期借用检查器是怎么防止悬垂指针的？", "gold_chunk_ids": []}
+{"id": "out-002", "split": "test", "type": "OUT_OF_KB", "question": "Kubernetes 中存活探针 livenessProbe 和就绪探针 readinessProbe 失败后分别怎么处理 Pod？", "gold_chunk_ids": []}
+{"id": "out-003", "split": "dev", "type": "OUT_OF_KB", "question": "CSS Grid 网格布局里 grid-template-columns 的 fr 单位代表什么意思？", "gold_chunk_ids": []}
+{"id": "out-004", "split": "test", "type": "OUT_OF_KB", "question": "React Fiber 架构中双缓冲树的 current 树和 workInProgress 树怎么交替？", "gold_chunk_ids": []}
+{"id": "out-005", "split": "dev", "type": "OUT_OF_KB", "question": "比特币工作量证明 PoW 中 nonce 和目标哈希难度调整周期是怎样的？", "gold_chunk_ids": []}
+{"id": "out-006", "split": "test", "type": "OUT_OF_KB", "question": "量子计算中的量子退相干是怎么影响量子比特叠加态的？", "gold_chunk_ids": []}
+{"id": "out-007", "split": "dev", "type": "OUT_OF_KB", "question": "钢琴调律中十二平均律的半音频率比例是多少？", "gold_chunk_ids": []}
+{"id": "out-008", "split": "test", "type": "OUT_OF_KB", "question": "意式浓缩咖啡标准萃取的锅炉压力和粉水比推荐是多少？", "gold_chunk_ids": []}
+{"id": "out-009", "split": "dev", "type": "OUT_OF_KB", "question": "家用风冷无霜冰箱是怎么定期除霜的，需要多久除霜一次？", "gold_chunk_ids": []}
+{"id": "out-010", "split": "test", "type": "OUT_OF_KB", "question": "新能源汽车三元锂电池热失控的隔热防护方案有哪些？", "gold_chunk_ids": []}
+{"id": "out-011", "split": "dev", "type": "OUT_OF_KB", "question": "XGBoost 树模型分裂节点的二阶导数增益公式怎么推导？", "gold_chunk_ids": []}
+{"id": "out-012", "split": "test", "type": "OUT_OF_KB", "question": "消费级无人机三轴机械云台是如何做俯仰横滚增稳的？", "gold_chunk_ids": []}
+{"id": "out-013", "split": "dev", "type": "OUT_OF_KB", "question": "单反相机拍摄运动物体时快门速度、光圈和 ISO 如何联动调整？", "gold_chunk_ids": []}
+{"id": "out-014", "split": "test", "type": "OUT_OF_KB", "question": "微积分里牛顿-莱布尼茨公式如何把定积分与原函数联系起来？", "gold_chunk_ids": []}
+{"id": "out-015", "split": "dev", "type": "OUT_OF_KB", "question": "贝叶斯定理中先验概率和后验概率在证据更新时怎么计算？", "gold_chunk_ids": []}
+{"id": "out-016", "split": "test", "type": "OUT_OF_KB", "question": "人体细胞有丝分裂中期染色体的排列特征是什么？", "gold_chunk_ids": []}
+{"id": "out-017", "split": "dev", "type": "OUT_OF_KB", "question": "胰岛素受体信号通路如何调节肌肉细胞摄取血糖？", "gold_chunk_ids": []}
+{"id": "out-018", "split": "test", "type": "OUT_OF_KB", "question": "建筑工程中 C30 混凝土的立方体抗压强度标准值是多少 MPa？", "gold_chunk_ids": []}
+{"id": "out-019", "split": "dev", "type": "OUT_OF_KB", "question": "钢结构焊缝内部气孔缺陷常用哪几种无损检测探伤方法？", "gold_chunk_ids": []}
+{"id": "out-020", "split": "test", "type": "OUT_OF_KB", "question": "跨海大桥箱梁预应力钢绞线张拉控制应力怎么分级施加？", "gold_chunk_ids": []}
+{"id": "out-021", "split": "dev", "type": "OUT_OF_KB", "question": "城市地铁盾构隧道掘进时同步注浆的饱满度怎么检测？", "gold_chunk_ids": []}
+{"id": "out-022", "split": "test", "type": "OUT_OF_KB", "question": "陆上大型风力发电机组变桨距系统在什么风速下开始限制功率？", "gold_chunk_ids": []}
+{"id": "out-023", "split": "dev", "type": "OUT_OF_KB", "question": "分布式光伏电站组串式逆变器的 MPPT 最大功率点跟踪算法原理是什么？", "gold_chunk_ids": []}
+{"id": "out-024", "split": "test", "type": "OUT_OF_KB", "question": "页岩气开采中水力压裂的返排液主要含哪些化学成分？", "gold_chunk_ids": []}
+{"id": "out-025", "split": "dev", "type": "OUT_OF_KB", "question": "海水淡化反渗透装置回收率和跨膜压差之间是什么关系？", "gold_chunk_ids": []}
+{"id": "out-026", "split": "test", "type": "OUT_OF_KB", "question": "EUV 极紫外光刻机的光源波长是多少纳米，反射镜为什么不能用透镜？", "gold_chunk_ids": []}
+{"id": "out-027", "split": "dev", "type": "OUT_OF_KB", "question": "5G NR Massive MIMO 下行波束赋形如何提升边缘用户信噪比？", "gold_chunk_ids": []}
+{"id": "out-028", "split": "test", "type": "OUT_OF_KB", "question": "蓝牙 LE Audio 中 LC3 编解码器相比 SBC 在低码率下有什么优势？", "gold_chunk_ids": []}
+{"id": "out-029", "split": "dev", "type": "OUT_OF_KB", "question": "Wi-Fi 7 的 MLO 多链路聚合技术如何在 2.4GHz 和 5GHz 频段同时传输？", "gold_chunk_ids": []}
+{"id": "out-030", "split": "test", "type": "OUT_OF_KB", "question": "宠物猫粮包装上的粗蛋白最低保证分析值是按干物质还是湿基计算的？", "gold_chunk_ids": []}
+{"id": "para-001", "split": "dev", "type": "PARAPHRASE", "question": "两个同事各自打开同一个文档软件但内存完全隔离，而软件内部多个任务共用内存，这是什么运行单位的差异？", "gold_chunk_ids": ["os-01-process-thread-s1"]}
+{"id": "para-002", "split": "test", "type": "PARAPHRASE", "question": "Java 里加不加 synchronized 对并发累加结果有什么影响，只加 volatile 够不够？", "gold_chunk_ids": ["os-01-process-thread-s4"]}
+{"id": "para-003", "split": "dev", "type": "PARAPHRASE", "question": "一个跑批任务跑一半去等磁盘读写结果时，CPU 会让它继续独占计算资源吗？", "gold_chunk_ids": ["os-02-scheduling-s1"]}
+{"id": "para-004", "split": "test", "type": "PARAPHRASE", "question": "两个人各拿一把对方需要的钥匙谁也不肯先松手，这种情况发生的根本原因有哪些？", "gold_chunk_ids": ["os-03-deadlock-s1"]}
+{"id": "para-005", "split": "dev", "type": "PARAPHRASE", "question": "程序逻辑上看着是一大块连续空间，底层其实被拆成小格子随便放，这样设计有什么好处？", "gold_chunk_ids": ["os-04-memory-s1"]}
+{"id": "para-006", "split": "test", "type": "PARAPHRASE", "question": "想把文件从磁盘发给客户端，怎么避免数据在内核缓冲和用户程序之间来回倒腾？", "gold_chunk_ids": ["os-05-filesystem-io-s4"]}
+{"id": "para-007", "split": "dev", "type": "PARAPHRASE", "question": "客户端主动断开后还 lingering 一小段时间不释放端口，是在防什么意外？", "gold_chunk_ids": ["net-01-tcp-handshake-s3"]}
+{"id": "para-008", "split": "test", "type": "PARAPHRASE", "question": "家里 Wi-Fi 只有一台手机在下大文件却不卡游戏，是路由器根据什么动态调节发送速度的？", "gold_chunk_ids": ["net-02-tcp-reliable-s3"]}
+{"id": "para-009", "split": "dev", "type": "PARAPHRASE", "question": "浏览器地址栏有个小锁标志，网页内容加密用的密钥是怎么在不泄露的情况下商量出来的？", "gold_chunk_ids": ["net-03-http-https-s3"]}
+{"id": "para-010", "split": "test", "type": "PARAPHRASE", "question": "新闻网站图片半年都不变，浏览器第二次打开是怎么做到连网络请求都不发的？", "gold_chunk_ids": ["net-04-dns-cdn-s3"]}
+{"id": "para-011", "split": "dev", "type": "PARAPHRASE", "question": "本机想给局域网内邻居发快递但只知道对方 IP 门牌号，怎么问到网卡硬件地址？", "gold_chunk_ids": ["net-05-ip-route-s2"]}
+{"id": "para-012", "split": "test", "type": "PARAPHRASE", "question": "字段建了联合索引但查询只写了第二个字段，为什么有时还是用不上索引定位？", "gold_chunk_ids": ["mysql-01-index-s3"]}
+{"id": "para-013", "split": "dev", "type": "PARAPHRASE", "question": "运营改一行数据的事务挂着半小时没点提交，为什么后面加字段的上线工单卡死了？", "gold_chunk_ids": ["mysql-02-transaction-s4"]}
+{"id": "para-014", "split": "test", "type": "PARAPHRASE", "question": "同一个事务里第一条 SELECT 和后面 SELECT 看到的快照不一样，是哪种隔离级别配置导致的？", "gold_chunk_ids": ["mysql-03-mvcc-s3"]}
+{"id": "para-015", "split": "dev", "type": "PARAPHRASE", "question": "查数据翻页翻到很后面页码越来越慢，有什么办法不用每次都从头数一遍？", "gold_chunk_ids": ["mysql-05-sql-optimize-s3"]}
+{"id": "para-016", "split": "test", "type": "PARAPHRASE", "question": "把一堆用户资料存进 Redis，只想改其中手机号那一个字段而不重写整个 JSON，用什么类型最省事？", "gold_chunk_ids": ["redis-01-data-structure-s2"]}
+{"id": "para-017", "split": "dev", "type": "PARAPHRASE", "question": "黑客编了一堆数据库里压根没有的订单号来刷接口，缓存层挡不住怎么办？", "gold_chunk_ids": ["redis-02-cache-problem-s1"]}
+{"id": "para-018", "split": "test", "type": "PARAPHRASE", "question": "重启服务器后想尽量恢复到掉电前最后一秒的数据，持久化刷盘策略怎么选比较划算？", "gold_chunk_ids": ["redis-03-persistence-s2"]}
+{"id": "para-019", "split": "dev", "type": "PARAPHRASE", "question": "主库刚写完一条数据还没传给从库就突然断电，从库被提拔成新主后会发生什么？", "gold_chunk_ids": ["redis-04-ha-s4"]}
+{"id": "para-020", "split": "test", "type": "PARAPHRASE", "question": "抢到的锁还没到期但业务卡了会儿 GC，锁被自动延长了这是什么客户端机制在帮忙？", "gold_chunk_ids": ["redis-05-distributed-lock-s3"]}
+{"id": "para-021", "split": "dev", "type": "PARAPHRASE", "question": "Java 程序堆内存无限涨最终崩溃时，生成 .hprof 文件需要提前加什么启动参数？", "gold_chunk_ids": ["jvm-05-troubleshoot-s1"]}
+{"id": "para-022", "split": "test", "type": "PARAPHRASE", "question": "开发用反射动态生成了几千个新类导致元数据区爆满，这块内存属于堆还是本地内存？", "gold_chunk_ids": ["jvm-01-runtime-area-s3"]}
+{"id": "para-023", "split": "dev", "type": "PARAPHRASE", "question": "对象明明还有别的对象指着它，为什么垃圾回收器还是判定它可以被清理掉？", "gold_chunk_ids": ["jvm-02-gc-algorithm-s1"]}
+{"id": "para-024", "split": "test", "type": "PARAPHRASE", "question": "String 这种核心类就算用户在自己代码里写了同名类也替换不掉官方版本，是谁在背后做保护？", "gold_chunk_ids": ["jvm-04-classloading-s3"]}
+{"id": "para-025", "split": "dev", "type": "PARAPHRASE", "question": "单个热点账号每秒涌入十万次请求，怎么既不让后端挂掉又允许偶尔一波正常流量突增？", "gold_chunk_ids": ["sd-03-ratelimit-s4"]}
+{"id": "para-026", "split": "test", "type": "PARAPHRASE", "question": "客户端点了下单按钮没反应又连点三次，后端怎么保证只生成一笔订单？", "gold_chunk_ids": ["sd-02-idempotency-s1"]}
+{"id": "para-027", "split": "dev", "type": "PARAPHRASE", "question": "跨机房光纤被施工挖断时，有的数据库宁可报错也不返回旧数据，这遵循了什么取舍原则？", "gold_chunk_ids": ["sd-01-cap-base-s2"]}
+{"id": "para-028", "split": "test", "type": "PARAPHRASE", "question": "下游消费程序先报了消费成功再写数据库结果半路宕机，重启后这条消息为什么可能再也收不到？", "gold_chunk_ids": ["sd-04-mq-s1"]}
+{"id": "para-029", "split": "dev", "type": "PARAPHRASE", "question": "一千万元素的有序数组里找一个数，大约比较多少次就能确定它在不在？", "gold_chunk_ids": ["sd-05-algorithm-s3"]}
+{"id": "para-030", "split": "test", "type": "PARAPHRASE", "question": "为啥把排序算法写成冒泡排序在大数组上慢到不能接受，归并排序却快得多？", "gold_chunk_ids": ["sd-05-algorithm-s1"]}
