@@ -1,0 +1,20 @@
+case_id,type,question,gold_ids,hybrid_top5,hybrid_hit5,top1_cosine,cosine_gate_decision
+"out-002",OUT_OF_KB,"Kubernetes 中存活探针 livenessProbe 和就绪探针 readinessProbe 失败后分别怎么处理 Pod？","","sd-04-mq-s2|net-04-dns-cdn-s4|sd-04-mq-s4|os-05-filesystem-io-s2|redis-04-ha-s2",false,0.3283,REJECT_OK
+"out-004",OUT_OF_KB,"React Fiber 架构中双缓冲树的 current 树和 workInProgress 树怎么交替？","","mysql-01-index-s1|mysql-01-index-s2|os-05-filesystem-io-s4|mysql-03-mvcc-s4|os-01-process-thread-s3",false,0.3708,REJECT_OK
+"out-006",OUT_OF_KB,"量子计算中的量子退相干是怎么影响量子比特叠加态的？","","sd-02-idempotency-s1|os-02-scheduling-s3|redis-02-cache-problem-s1|os-01-process-thread-s4|redis-03-persistence-s3",false,0.2674,REJECT_OK
+"out-008",OUT_OF_KB,"意式浓缩咖啡标准萃取的锅炉压力和粉水比推荐是多少？","","jvm-05-troubleshoot-s3|sd-03-ratelimit-s3|os-05-filesystem-io-s3|mysql-05-sql-optimize-s4|os-02-scheduling-s4",false,0.1887,REJECT_OK
+"out-010",OUT_OF_KB,"新能源汽车三元锂电池热失控的隔热防护方案有哪些？","","redis-02-cache-problem-s2|net-01-tcp-handshake-s4|sd-02-idempotency-s3|redis-02-cache-problem-s1|sd-02-idempotency-s2",false,0.3411,REJECT_OK
+"out-012",OUT_OF_KB,"消费级无人机三轴机械云台是如何做俯仰横滚增稳的？","","sd-04-mq-s2|sd-04-mq-s1|sd-04-mq-s3|sd-04-mq-s4|sd-02-idempotency-s4",false,0.3059,REJECT_OK
+"out-014",OUT_OF_KB,"微积分里牛顿-莱布尼茨公式如何把定积分与原函数联系起来？","","sd-05-algorithm-s4|os-05-filesystem-io-s1|sd-03-ratelimit-s3|sd-05-algorithm-s2|redis-05-distributed-lock-s2",false,0.2665,REJECT_OK
+"out-016",OUT_OF_KB,"人体细胞有丝分裂中期染色体的排列特征是什么？","","os-01-process-thread-s3|os-01-process-thread-s1|sd-05-algorithm-s3|jvm-04-classloading-s2|sd-05-algorithm-s4",false,0.1797,REJECT_OK
+"out-018",OUT_OF_KB,"建筑工程中 C30 混凝土的立方体抗压强度标准值是多少 MPa？","","sd-01-cap-base-s1|redis-02-cache-problem-s2|sd-01-cap-base-s4|mysql-01-index-s3|os-03-deadlock-s2",false,0.2649,REJECT_OK
+"out-020",OUT_OF_KB,"跨海大桥箱梁预应力钢绞线张拉控制应力怎么分级施加？","","jvm-02-gc-algorithm-s4|mysql-01-index-s2|net-04-dns-cdn-s2|sd-02-idempotency-s4|net-03-http-https-s2",false,0.1682,REJECT_OK
+"out-022",OUT_OF_KB,"陆上大型风力发电机组变桨距系统在什么风速下开始限制功率？","","os-02-scheduling-s4|mysql-01-index-s3|sd-01-cap-base-s1|sd-03-ratelimit-s3|jvm-04-classloading-s2",false,0.1797,REJECT_OK
+"out-024",OUT_OF_KB,"页岩气开采中水力压裂的返排液主要含哪些化学成分？","","os-01-process-thread-s2|os-04-memory-s3|redis-02-cache-problem-s1|net-03-http-https-s3|os-05-filesystem-io-s4",false,0.2244,REJECT_OK
+"out-026",OUT_OF_KB,"EUV 极紫外光刻机的光源波长是多少纳米，反射镜为什么不能用透镜？","","redis-02-cache-problem-s1|redis-02-cache-problem-s2|net-04-dns-cdn-s3|net-05-ip-route-s2|net-04-dns-cdn-s1",false,0.2433,REJECT_OK
+"out-028",OUT_OF_KB,"蓝牙 LE Audio 中 LC3 编解码器相比 SBC 在低码率下有什么优势？","","os-05-filesystem-io-s3|jvm-03-collectors-s4|net-03-http-https-s2|redis-03-persistence-s3|jvm-04-classloading-s2",false,0.2441,REJECT_OK
+"out-030",OUT_OF_KB,"宠物猫粮包装上的粗蛋白最低保证分析值是按干物质还是湿基计算的？","","sd-01-cap-base-s1|sd-04-mq-s1|mysql-05-sql-optimize-s1|sd-01-cap-base-s4|jvm-02-gc-algorithm-s1",false,0.1983,REJECT_OK
+"para-002",PARAPHRASE,"Java 里加不加 synchronized 对并发累加结果有什么影响，只加 volatile 够不够？","os-01-process-thread-s4","mysql-02-transaction-s2|os-01-process-thread-s3|sd-05-algorithm-s2|sd-02-idempotency-s4|os-01-process-thread-s4",true,0.3396,FALSE_REJECT
+"para-004",PARAPHRASE,"两个人各拿一把对方需要的钥匙谁也不肯先松手，这种情况发生的根本原因有哪些？","os-03-deadlock-s1","os-03-deadlock-s1|net-01-tcp-handshake-s2|redis-02-cache-problem-s1|os-03-deadlock-s2|redis-05-distributed-lock-s2",true,0.3254,FALSE_REJECT
+"para-008",PARAPHRASE,"家里 Wi-Fi 只有一台手机在下大文件却不卡游戏，是路由器根据什么动态调节发送速度的？","net-02-tcp-reliable-s3","os-05-filesystem-io-s4|net-02-tcp-reliable-s3|net-05-ip-route-s2|net-05-ip-route-s4|os-05-filesystem-io-s2",true,0.3004,FALSE_REJECT
+"para-010",PARAPHRASE,"新闻网站图片半年都不变，浏览器第二次打开是怎么做到连网络请求都不发的？","net-04-dns-cdn-s3","sd-02-idempotency-s1|sd-02-idempotency-s2|net-01-tcp-handshake-s3|net-04-dns-cdn-s3|net-03-http-https-s1",true,0.3479,FALSE_REJECT
