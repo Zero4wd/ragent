@@ -35,6 +35,18 @@ Ragent 是一个面向 Agentic RAG 演进的生产级 Java AI 应用平台，覆
 
 ![](assets/ragent-framework-v2.png)
 
+## 🔍 检索增强扩展：Lucene 关键词检索与自适应融合
+
+> 在原有检索架构上新增三项可选模块，均通过配置开关启用，默认配置不改变原版行为：
+
+1. **嵌入式 Lucene 关键词后端**：设置 `rag.keyword.type=lucene` 启用，基于 `SmartChineseAnalyzer` 中文分词与多字段加权 BM25（正文 BM25 + 标题 `titleBoost` 加权），无需部署 Elasticsearch/IK 即可使用关键词检索通道；复用现有 `KeywordIndexService` / `KeywordRetrieverService` SPI 与向量写入同步装饰器，文档更新与删除语义对齐 ES 实现，支持按 `collection_name` 隔离多知识库。附标题权重消融与单机写入吞吐、查询延迟实测报告。
+2. **自适应 RRF 融合策略（adaptive-rrf）**：设置 `rag.search.fusion.strategy=adaptive-rrf` 启用，根据查询中的型号/错误码等精确锚点与自然疑问句特征动态调整关键词与向量通道权重；当 `α=0.5` 时等价于等权 RRF。
+3. **三级证据门控（adaptive）**：设置 `rag.search.evidence.mode=adaptive` 启用，提供无精排分场景下的「放行 / 零 LLM 澄清追问 / 拒答」三级处理策略。当前默认保持 `legacy` 关闭，离线评估结果与直通率权衡见设计文档。
+4. **火山方舟 `volcengine` Provider（可选）**：支持通过环境变量 `ARK_API_KEY` 注入密钥，接入方舟 `/api/v3/chat/completions`（支持 `thinking` 参数开关）与 `/embeddings`（支持模型 ID 或推理接入点 `ep-xxx`），不修改默认模型路由配置。
+
+- 设计说明与复现文档：[`docs/adaptive-retrieval-and-evidence-gate.md`](docs/adaptive-retrieval-and-evidence-gate.md)
+- 基准测试报告：[`docs/benchmarks/lucene-keyword-benchmark.md`](docs/benchmarks/lucene-keyword-benchmark.md)、[`docs/benchmarks/adaptive-rrf-benchmark.md`](docs/benchmarks/adaptive-rrf-benchmark.md)、[`docs/benchmarks/adaptive-evidence-gate-benchmark.md`](docs/benchmarks/adaptive-evidence-gate-benchmark.md)
+
 ## 🧭 快速导航
 
 > 觉得不错？先点个 Star 收藏，所有链接都会在新标签页打开，不会离开本页 👇
