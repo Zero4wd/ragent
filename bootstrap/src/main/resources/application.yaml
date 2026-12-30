@@ -103,7 +103,12 @@ rag:
       min-noul: 0.4
 
   keyword:
-    type: none
+    type: none                # none 关闭 | es 外置 Elasticsearch | lucene 免 ES 的嵌入式 Lucene（无需部署 ES 即可用关键词通道）
+    lucene:                   # 仅 rag.keyword.type=lucene 时生效；需同时开启 rag.search.channels.keyword.enabled=true
+      index-path: ./data/lucene-keyword-index
+      title-boost: 2.5        # 章节标题字段打分权重（正文为 1.0）
+      k1: 1.2                 # BM25 词频饱和参数
+      b: 0.75                 # BM25 长度归一化参数
     es:
       uris: http://127.0.0.1:9200
       index: rag_keyword_store
@@ -182,9 +187,13 @@ rag:
         timeout-seconds: 10
         api-key: ${YDC_API_KEY:}
     fusion:
-      strategy: rrf
+      strategy: rrf               # rrf 固定权重融合 | adaptive-rrf 查询特征自适应动态权重融合 | off 关闭融合
       rrf-k: 20                   # 候选池通常仅 20~40 条，k=60 会过度平滑名次；调低至 20 让头部更有区分度（配合「检索归因」日志校准）
       rerank-candidate-limit: 40  # ② RRF 融合后送入 Rerank 的候选池上限，<=0 不截断（经验值 40~100）
+      adaptive:                   # 仅 strategy=adaptive-rrf 时生效：alpha=0.5 时等价于原版等权 RRF
+        min-keyword-share: 0.25
+        max-keyword-share: 0.85
+        semantic-query-discount: 0.10
       channel-weights:
         vector: 1.0
         keyword: 1.0
@@ -192,7 +201,14 @@ rag:
         web-search: 0.5
     # 证据相关性闸门：检索只保证返回最像的 N 条，库里没答案时照样满额返回，这里补一道相关度下限
     evidence:
-      min-rerank-score: 0.2   # 整批最高精排分低于此值则整批丢弃，0=关闭；随 reranker 而变，换模型看「检索归因 - 精排分布」重测
+      mode: legacy            # legacy=原版精排分二值门控（默认，行为不变）；adaptive=三级约束覆盖度门控（支持无精排分场景）
+      min-rerank-score: 0.2   # 仅 mode=legacy：整批最高精排分低于此值则整批丢弃，0=关闭；随 reranker 而变，换模型看「检索归因 - 精排分布」重测
+      adaptive:               # 仅 mode=adaptive 生效：PASS（放行）/ CLARIFY（零 LLM 短路输出澄清话术）/ REJECT（走无证据拒答话术）
+        pass-score-threshold: 0.55          # 证据分 >= 此值且约束覆盖达标才放行；有精排分取最高精排分，无精排分取头部证据的查询实义词项覆盖率
+        reject-score-threshold: 0.25        # 证据分 < 此值直接 REJECT
+        constraint-coverage-threshold: 1.0  # 硬约束（否定前提极性 / 型号数字锚点）覆盖率下限，默认 1.0 要求全部覆盖否则 CLARIFY
+        max-evidence-scan: 5                # 参与约束覆盖与相关性评估的头部候选条数
+        clarify-max-topics: 2               # 澄清话术最多列举的候选文档主题数
     # 精排与回答上下文带文档名（原样取 doc_name）：同模板文档的续块正文没有产品名，靠它分辨片段属于哪篇；来源摘录与测评 contexts 保留原文，但进上下文的片段和排名会变，测评分数随之变化
     include-doc-name: true
 
@@ -231,6 +247,12 @@ ai:
       endpoints:
         chat: /v1/chat/completions
         embedding: /v1/embeddings
+    volcengine:
+      url: https://ark.cn-beijing.volces.com
+      api-key: ${ARK_API_KEY:}
+      endpoints:
+        chat: /api/v3/chat/completions
+        embedding: /api/v3/embeddings
     deepseek:
       url: https://api.deepseek.com
       api-key: ${DEEPSEEK_API_KEY:}

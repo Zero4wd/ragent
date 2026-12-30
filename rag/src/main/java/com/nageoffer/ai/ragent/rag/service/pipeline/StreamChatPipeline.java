@@ -160,12 +160,20 @@ public class StreamChatPipeline {
         return retrievalEngine.retrieve(ctx.getSubIntents());
     }
 
+    /**
+     * 无证据短路：优先处理证据门控下发的澄清话术（灰区直接追问用户，零 LLM 调用），
+     * 其次在无 KB 证据时返回固定拒答话术，避免带空上下文调用 LLM 产生幻觉
+     */
     private boolean handleEmptyRetrieval(StreamChatContext ctx, RetrievalContext retrievalCtx) {
         if (!retrievalCtx.isEmpty()) {
             return false;
         }
         StreamCallback callback = ctx.getCallback();
-        callback.onContent("未检索到与问题相关的文档内容。");
+        if (StrUtil.isNotBlank(retrievalCtx.getClarificationHint())) {
+            callback.onContent(retrievalCtx.getClarificationHint());
+        } else {
+            callback.onContent("未检索到与问题相关的文档内容。");
+        }
         callback.onComplete();
         return true;
     }

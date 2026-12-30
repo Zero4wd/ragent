@@ -92,7 +92,7 @@ public class RetrievalEngine {
                                 Set<String> kbIntentIds = NodeScoreFilters.kb(intent.nodeScores()).stream()
                                         .map(nodeScore -> nodeScore.getNode().getId())
                                         .collect(Collectors.toSet());
-                                return new SubQuestionContext(intent.subQuestion(), "", Map.of(), kbIntentIds, List.of());
+                                return new SubQuestionContext(intent.subQuestion(), "", Map.of(), kbIntentIds, List.of(), null);
                             }
                         },
                         ragContextExecutor
@@ -106,9 +106,13 @@ public class RetrievalEngine {
         Set<String> eligibleIntentIds = new LinkedHashSet<>();
         List<RetrievedChunk> contextChunks = new ArrayList<>();
         Set<String> evidencedIntentIds = new LinkedHashSet<>();
+        List<String> clarificationHints = new ArrayList<>();
         for (SubQuestionContext context : contexts) {
             eligibleIntentIds.addAll(context.eligibleIntentIds());
             contextChunks.addAll(context.contextChunks());
+            if (StrUtil.isNotBlank(context.clarificationHint())) {
+                clarificationHints.add(context.clarificationHint());
+            }
             if (!context.contextChunks().isEmpty()) {
                 evidencedIntentIds.addAll(context.eligibleIntentIds());
             }
@@ -137,6 +141,7 @@ public class RetrievalEngine {
                 .eligibleIntentIds(Set.copyOf(eligibleIntentIds))
                 .contextChunks(List.copyOf(contextChunks))
                 .evidencedIntentIds(Set.copyOf(evidencedIntentIds))
+                .clarificationHint(clarificationHints.isEmpty() ? null : String.join("\n", clarificationHints))
                 .build();
     }
 
@@ -157,7 +162,8 @@ public class RetrievalEngine {
         List<RetrievedChunk> chunks = retrievalResult.chunks();
         Set<String> eligibleIntentIds = retrievalResult.eligibleIntentIds(kbIntents);
         if (CollUtil.isEmpty(chunks)) {
-            return new SubQuestionContext(intent.subQuestion(), "", Map.of(), eligibleIntentIds, List.of());
+            return new SubQuestionContext(intent.subQuestion(), "", Map.of(), eligibleIntentIds, List.of(),
+                    retrievalResult.clarificationHint());
         }
 
         List<RetrievedChunk> contextChunks = selectContextChunks(chunks, budget.contextTopK());
@@ -165,7 +171,8 @@ public class RetrievalEngine {
                 contextFormatter.formatKbContext(kbIntents, eligibleIntentIds, contextChunks),
                 retrievalResult.groupByIntent(MULTI_CHANNEL_KEY),
                 eligibleIntentIds,
-                contextChunks);
+                contextChunks,
+                retrievalResult.clarificationHint());
     }
 
     /**
@@ -180,6 +187,7 @@ public class RetrievalEngine {
                                       String kbContext,
                                       Map<String, List<RetrievedChunk>> intentChunks,
                                       Set<String> eligibleIntentIds,
-                                      List<RetrievedChunk> contextChunks) {
+                                      List<RetrievedChunk> contextChunks,
+                                      String clarificationHint) {
     }
 }

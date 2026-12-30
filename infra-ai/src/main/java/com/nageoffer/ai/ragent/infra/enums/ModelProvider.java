@@ -84,6 +84,11 @@ public enum ModelProvider {
     ZENMUX_ANTHROPIC("zenmux-anthropic"),
 
     /**
+     * 火山方舟（Volcengine Ark）大模型平台
+     */
+    VOLCENGINE("volcengine"),
+
+    /**
      * 空实现，用于测试或占位
      */
     NOOP("noop");

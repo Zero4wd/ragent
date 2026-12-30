@@ -119,4 +119,68 @@ class StreamChatPipelineTest {
         verify(promptBuilder).buildStructuredMessages(promptContext.capture(), anyList(), any(), anyList());
         assertEquals(eligibleIntentIds, promptContext.getValue().getEligibleIntentIds());
     }
+
+    @Test
+    void shortCircuitsClarificationHintWithoutCallingLlm() {
+        StreamCallback callback = org.mockito.Mockito.mock(StreamCallback.class);
+        RewriteResult rewriteResult = new RewriteResult("不激活能退货吗", List.of("不激活能退货吗"));
+        List<SubQuestionIntent> subIntents = List.of(new SubQuestionIntent("不激活能退货吗", List.of()));
+        String hint = "您的问题涉及「不激活」这一前提条件，请确认具体场景。";
+        RetrievalContext retrievalContext = RetrievalContext.builder()
+                .kbContext("")
+                .intentChunks(Map.of())
+                .clarificationHint(hint)
+                .build();
+
+        when(memoryService.load("conversation-1", "user-1")).thenReturn(List.of());
+        when(memoryService.append(any(), any(), any())).thenReturn("message-1");
+        when(queryRewriteService.rewriteWithSplit("不激活能退货吗", List.of())).thenReturn(rewriteResult);
+        when(intentResolver.resolve(rewriteResult)).thenReturn(subIntents);
+        when(guidanceService.detectAmbiguity("不激活能退货吗", subIntents)).thenReturn(Optional.empty());
+        when(intentResolver.isSystemOnly(anyList())).thenReturn(false);
+        when(retrievalEngine.retrieve(subIntents)).thenReturn(retrievalContext);
+
+        pipeline.execute(StreamChatContext.builder()
+                .question("不激活能退货吗")
+                .conversationId("conversation-1")
+                .taskId("task-1")
+                .userId("user-1")
+                .callback(callback)
+                .build());
+
+        verify(callback).onContent(hint);
+        verify(callback).onComplete();
+        org.mockito.Mockito.verifyNoInteractions(llmService, promptBuilder);
+    }
+
+    @Test
+    void returnsDefaultEmptyMessageWhenRejectedWithoutHint() {
+        StreamCallback callback = org.mockito.Mockito.mock(StreamCallback.class);
+        RewriteResult rewriteResult = new RewriteResult("无关问题", List.of("无关问题"));
+        List<SubQuestionIntent> subIntents = List.of(new SubQuestionIntent("无关问题", List.of()));
+        RetrievalContext retrievalContext = RetrievalContext.builder()
+                .kbContext("")
+                .intentChunks(Map.of())
+                .build();
+
+        when(memoryService.load("conversation-1", "user-1")).thenReturn(List.of());
+        when(memoryService.append(any(), any(), any())).thenReturn("message-1");
+        when(queryRewriteService.rewriteWithSplit("无关问题", List.of())).thenReturn(rewriteResult);
+        when(intentResolver.resolve(rewriteResult)).thenReturn(subIntents);
+        when(guidanceService.detectAmbiguity("无关问题", subIntents)).thenReturn(Optional.empty());
+        when(intentResolver.isSystemOnly(anyList())).thenReturn(false);
+        when(retrievalEngine.retrieve(subIntents)).thenReturn(retrievalContext);
+
+        pipeline.execute(StreamChatContext.builder()
+                .question("无关问题")
+                .conversationId("conversation-1")
+                .taskId("task-1")
+                .userId("user-1")
+                .callback(callback)
+                .build());
+
+        verify(callback).onContent("未检索到与问题相关的文档内容。");
+        verify(callback).onComplete();
+        org.mockito.Mockito.verifyNoInteractions(llmService, promptBuilder);
+    }
 }

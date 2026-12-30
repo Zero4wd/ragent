@@ -44,4 +44,10 @@ public class SearchContext {
      * 检索作用域：定向命中库还是全库，请求入口算一次，各通道共读一份
      */
     private RetrievalScope retrievalScope;
+
+    /**
+     * 证据门控产出的澄清提示（可选）：非空表示门控判定证据处于灰区/条件冲突，
+     * 上层应直接向用户返回该澄清话术，而不是继续调用 LLM 生成答案
+     */
+    private String clarificationHint;
 }

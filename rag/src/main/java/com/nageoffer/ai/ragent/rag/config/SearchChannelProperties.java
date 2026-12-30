@@ -271,7 +271,7 @@ public class SearchChannelProperties implements InitializingBean {
 
         /**
          * 融合策略
-         * rrf 倒数名次融合（当前唯一实现），off 关闭融合直接透传
+         * rrf 固定权重倒数名次融合，adaptive-rrf 查询特征自适应动态权重倒数名次融合，off 关闭融合直接透传
          */
         private String strategy = "rrf";
 
@@ -297,6 +297,30 @@ public class SearchChannelProperties implements InitializingBean {
          * 一个新接入 / 噪声较多的通道会与最可信通道在每个名次上平起平坐。加权后 delta = 权重 / (k + rank)
          */
         private ChannelWeights channelWeights = new ChannelWeights();
+
+        /**
+         * adaptive-rrf 自适应权重参数（仅 strategy=adaptive-rrf 时生效）
+         */
+        private Adaptive adaptive = new Adaptive();
+    }
+
+    @Data
+    public static class Adaptive {
+
+        /**
+         * 关键词通道最小份额（语义倾向最强的查询取下界），有效区间 (0, 1)
+         */
+        private double minKeywordShare = 0.25;
+
+        /**
+         * 关键词通道最大份额（精确型号 / 错误码等强锚点查询取上界），有效区间 (0, 1) 且大于 minKeywordShare
+         */
+        private double maxKeywordShare = 0.85;
+
+        /**
+         * 长自然语言疑问句且无精确锚点时，对关键词份额的折减量（让位给语义向量通道）
+         */
+        private double semanticQueryDiscount = 0.10;
     }
 
     @Data
@@ -339,11 +363,51 @@ public class SearchChannelProperties implements InitializingBean {
     public static class Evidence {
 
         /**
-         * 最低精排分 0~1
+         * 门控模式：legacy（默认，仅依赖精排分的二值开关门控）/ adaptive（无精排也能生效的三级约束覆盖度门控）
+         */
+        private String mode = "legacy";
+
+        /**
+         * 最低精排分 0~1（仅 mode=legacy 生效）
          * 整批最高分低于此值则整批丢弃 判为没检索到相关内容
          * 与 {@link Scope#confidenceThreshold} 的意图分不是一套量纲 共用会让调证据过滤连带改掉作用域收窄
          * <=0 关闭；无分可读时（精排关闭或降级 noop）放行
          */
         private double minRerankScore = 0.2;
+
+        /**
+         * adaptive 模式专属参数
+         */
+        private AdaptiveGate adaptive = new AdaptiveGate();
+
+        @Data
+        public static class AdaptiveGate {
+
+            /**
+             * 放行证据分下限（有精排分时取最高精排分；无精排分时取头部证据的查询实义词项覆盖率）
+             */
+            private double passScoreThreshold = 0.55;
+
+            /**
+             * 拒答证据分下限：证据分低于该值直接判为未检索到相关资料
+             */
+            private double rejectScoreThreshold = 0.25;
+
+            /**
+             * 硬约束覆盖率下限（0~1）：默认 1.0 表示所有识别出的硬约束均被证据覆盖才允许 PASS，
+             * 任一否定前提/型号锚点未覆盖即进入 CLARIFY 追问，避免「部分条件满足」被误当成「条件满足」
+             */
+            private double constraintCoverageThreshold = 1.0;
+
+            /**
+             * 参与约束覆盖评估的头部候选条数
+             */
+            private int maxEvidenceScan = 5;
+
+            /**
+             * 澄清话术里最多列举的候选文档主题数
+             */
+            private int clarifyMaxTopics = 2;
+        }
     }
 }
