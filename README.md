@@ -35,17 +35,28 @@ Ragent 是一个面向 Agentic RAG 演进的生产级 Java AI 应用平台，覆
 
 ![](assets/ragent-framework-v2.png)
 
-## 🔍 检索增强扩展：Lucene 关键词检索与自适应融合
+## 🔍 本地扩展：检索增强、引用守卫与离线评测
 
-> 在原有检索架构上新增三项可选模块，均通过配置开关启用，默认配置不改变原版行为：
+> 以下为在原有架构上新增的可选模块与离线评测资产，运行时功能均通过配置开关启用，默认配置不改变原版行为。
+>
+> 本仓库基于 [nageoffer/ragent](https://github.com/nageoffer/ragent)（Apache License 2.0）修改与扩展，保留原项目 LICENSE 与版权声明；新增代码同样遵循仓库根目录许可证。
 
 1. **嵌入式 Lucene 关键词后端**：设置 `rag.keyword.type=lucene` 启用，基于 `SmartChineseAnalyzer` 中文分词与多字段加权 BM25（正文 BM25 + 标题 `titleBoost` 加权），无需部署 Elasticsearch/IK 即可使用关键词检索通道；复用现有 `KeywordIndexService` / `KeywordRetrieverService` SPI 与向量写入同步装饰器，文档更新与删除语义对齐 ES 实现，支持按 `collection_name` 隔离多知识库。附标题权重消融与单机写入吞吐、查询延迟实测报告。
 2. **自适应 RRF 融合策略（adaptive-rrf）**：设置 `rag.search.fusion.strategy=adaptive-rrf` 启用，根据查询中的型号/错误码等精确锚点与自然疑问句特征动态调整关键词与向量通道权重；当 `α=0.5` 时等价于等权 RRF。
 3. **三级证据门控（adaptive）**：设置 `rag.search.evidence.mode=adaptive` 启用，提供无精排分场景下的「放行 / 零 LLM 澄清追问 / 拒答」三级处理策略。当前默认保持 `legacy` 关闭，离线评估结果与直通率权衡见设计文档。
-4. **火山方舟 `volcengine` Provider（可选）**：支持通过环境变量 `ARK_API_KEY` 注入密钥，接入方舟 `/api/v3/chat/completions`（支持 `thinking` 参数开关）与 `/embeddings`（支持模型 ID 或推理接入点 `ep-xxx`），不修改默认模型路由配置。
+4. **火山方舟 `volcengine` Provider**：支持通过环境变量 `ARK_API_KEY` 注入密钥，接入方舟 `/api/v3/chat/completions`（支持 `thinking` 参数开关）与 `/embeddings`（支持模型 ID 或推理接入点 `ep-xxx`），不修改默认模型路由配置。
+5. **流式行内引用一致性守卫**：设置 `rag.citation.guard.enabled=true` 启用（默认 `false`），以装饰器包装流式回调，对跨分片截断的角标先缓冲再校验；仅保留显示编号、锚点编号与实际下发 `sources` 序号一致且为正整数的 `[n](#cite-n)` 引用，其余异常角标在 SSE 下发与会话落库前剔除。可选开启 `rag.citation.guard.bare-bracket=true`（默认 `false`）同步过滤裸 `[n]` 引用，不影响普通 Markdown 链接与图片。
+6. **CS 面试知识库离线评测**：`eval/` 内置 30 篇原创 Markdown 语料（OS、网络、MySQL、Redis、JVM、系统设计与算法各 5 篇，共 120 个知识块）及 200 条分层标注问题（`eval_set.jsonl`，dev/test 各 100 条）。评测直接调用生产 `LuceneKeywordStore`、`FusionPostProcessor`、`AdaptiveRrfPostProcessor` 与流式引用守卫，仅使用 dev 集选择词项覆盖率门控阈值，test 集只评估一次；纯离线运行，无需 API Key 或 Elasticsearch。
 
-- 设计说明与复现文档：[`docs/adaptive-retrieval-and-evidence-gate.md`](docs/adaptive-retrieval-and-evidence-gate.md)
-- 基准测试报告：[`docs/benchmarks/lucene-keyword-benchmark.md`](docs/benchmarks/lucene-keyword-benchmark.md)、[`docs/benchmarks/adaptive-rrf-benchmark.md`](docs/benchmarks/adaptive-rrf-benchmark.md)、[`docs/benchmarks/adaptive-evidence-gate-benchmark.md`](docs/benchmarks/adaptive-evidence-gate-benchmark.md)
+离线评测复现命令（在仓库根目录执行，结果输出至 `rag/target/cs-knowledge-benchmark.md` 与 `rag/target/cs-eval-errors.csv`）：
+
+```bash
+mvn -pl rag test -Dtest=CsKnowledgeBaseBenchmarkTest
+```
+
+- 检索与门控设计文档：[`docs/adaptive-retrieval-and-evidence-gate.md`](docs/adaptive-retrieval-and-evidence-gate.md)
+- 检索基准测试报告：[`docs/benchmarks/lucene-keyword-benchmark.md`](docs/benchmarks/lucene-keyword-benchmark.md)、[`docs/benchmarks/adaptive-rrf-benchmark.md`](docs/benchmarks/adaptive-rrf-benchmark.md)、[`docs/benchmarks/adaptive-evidence-gate-benchmark.md`](docs/benchmarks/adaptive-evidence-gate-benchmark.md)
+- CS 知识库离线评测产物：[`docs/benchmarks/cs-knowledge-benchmark.md`](docs/benchmarks/cs-knowledge-benchmark.md)、[`docs/benchmarks/cs-eval-errors.csv`](docs/benchmarks/cs-eval-errors.csv)
 
 ## 🧭 快速导航
 
